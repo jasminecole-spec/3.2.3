@@ -40,8 +40,50 @@ String quit = "q";
 String userInput = " ";
 while (!(userInput.equals("q")))
 {
+    System.out.println();
     System.out.println("Game list: " + games);
+    System.out.println("Would you like to add (a), insert (i), remove (d), replace (r), or quit (q)?");
     userInput = sc.nextLine();
+    if (userInput.equals("a"))
+    {
+        System.out.println("What game would you like to add?");
+        String addedGame = sc.nextLine();
+        games.add(addedGame);
+        System.out.println("New array: " + games);
+        continue;
+    }
+    else if (userInput.equals("i"))
+    {
+        System.out.println("What position would you like to insert at? \nPick a position starting from zero. \n(Example: The first game in the list equals zero, the second one equals one, etc.)");
+        int insertNumber = sc.nextInt();
+        sc.nextLine();
+        System.out.println("What game would you like to insert?");
+        String insertion = sc.nextLine();
+        games.add(insertNumber, insertion);
+    }
+    else if (userInput.equals("d"))
+    {
+
+    }
+    else if (userInput.equals("r"))
+    {
+        System.out.println("Which game would you like to replace? \nPick one starting from zero. \n(Example: The first game in the list equals zero, the second one equals one, etc.)");
+        int gameNumber = sc.nextInt();
+        sc.nextLine();
+        System.out.println("What would you like to replace it with?");
+        String replacement = sc.nextLine();
+        games.set(gameNumber, replacement);
+        System.out.println("New array: " + games);
+        continue;
+    }
+    else if (userInput.equals("q"))
+    {
+        System.out.println("Quitting...");
+    }
+    else 
+    {
+        System.out.println("Invalid input. Please try again.");
+    }
 }
 
 /*
